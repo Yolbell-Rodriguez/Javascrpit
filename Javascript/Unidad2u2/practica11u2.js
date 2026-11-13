@@ -453,7 +453,7 @@ redondear(5.5, "trunc");
 39-Define una función a la que le pasaremos dos enteros (limite inferior y límite superior) y la función
 nos devolverá una entero aleatorio en el rango [limiteInferior,limiteSuperior).
 Además mostrará en el documento un mensaje indicando el número aleatorio y el rango en el que se encuentra.
-*/
+
 function NumAleatorioEnRango(limiteInferior, limiteSuperior){
 	let aleatorio = Math.floor((Math.random() * limiteSuperior-limiteInferior) + limiteInferior);
 	console.log("Numero aleatorio "+ aleatorio +" en el rango( " +limiteInferior+ ", " + limiteSuperior+ ")");
@@ -461,10 +461,207 @@ function NumAleatorioEnRango(limiteInferior, limiteSuperior){
 }
 	NumAleatorioEnRango(1,10);
 	NumAleatorioEnRango(50, 100);
-
+*/
 
 
 
 /*40-Define una función a la que le pasaremos un ángulo y la función trigonométrica a aplicar y nos devolverá
 el resultado de aplicar la función trigonométrica  y mostrará en el documento la operación aplicada con el resultado.
+
+
+function trigonometria(angulo, funcion){
+let radianes= angulo* Math.PI/180;
+let resultado;
+if (funcion == "sin") resultado = Math.sin(radianes);
+else if (funcion == "cos") resultado = Math.cos(radianes);
+else if (funcion == "tan") resultado = Math.tan(radianes);
+
+console.log(funcion + "(" +angulo + ")" +resultado);
+return resultado;
+}
+
+trigonometria(30, "sin");
+trigonometria(60, "cos");
+trigonometria(45, "tan");
+*/
+
+/*41- Define una función que muestre la fecha actual en diferentes formatos
+6/10/2021
+Wed Oct 06 2021.
+Wed, 06 Oct 2021 15:54:47 GMT
+
+function mostrarFecha(){
+	const hoy = new Date;
+	console.log(hoy.toLocalDateString);
+	console.log(hoy.toDateString);
+	console.log(hoy.toUTCString);
+}
+mostrarFecha();
+*/
+/*42-Define una función que muestre la hora actual en diferentes formatos
+14:35:07 (hora detallada con minutos y segundos)
+02:35 PM o 02:35 AM (hora con minutos y AM o PM según sea antes o después del medio día).
+
+
+function mostrarHora(){
+	let fecha = new Date();
+
+	console.log(fecha.getHours()+ fecha.getMinutes()+fecha.getSeconds());
+	console.log(fecha.toLocaleDateString("en-US", {
+		hour: "2-digit",
+		minute:"2-digit",
+		hour12:true
+	}));
+}
+mostrarHora();
+*/
+
+/*
+43-Define una función que muestre el número de días que  quedan desde hoy hasta el fin de curso (el 23 de junio del año proximo).
+
+function diasFinCurso(){
+	let hoy = new Date();
+	let finCurso = new Date(hoy.getFullYear()+ 1 ,5, 23);
+	let diferencia = finCurso -hoy;
+	let dias= Math.ceil(diferencia / (1000*60*60*24));
+	console.log("quedan "+ dias  +  " para que se acabe el año");
+}
+diasFinCurso();
+/*
+
+/*Crea un programa que pida por parámetro tu cumpleaños (no hace falta el año) y saque todos los años en que tu cumpleaños va
+ a caer en domingo desde este año hasta el año 2100. Por ejemplo, introducir el 05/23 para el día 23 de mayo.
+
+
+function cumpleDomingo(cumple){
+	let partes = cumple.split("/");
+	let mes = parseInt(partes[0]) -1;
+	let dia = parseInt(partes[1]);
+
+	let anioActual = new Date().getFullYear();
+
+	for(let anio = anioActual; anio<= 2100; anio++){
+		let fecha= new Date(anio,mes,dia);
+
+		if(fecha.getDay() == 0  && fecha.getMonth() == mes){
+			console.log(anio);
+		}
+	}
+
+}
+let cumpleaños= prompt("Introduce tu cumpleaños (MM/DD)");
+cumpleDomingo(cumpleaños);
+*/
+/*
+44-Escribe una función para mostrar el día de la semana en formato corto: ‘MO’, ‘TU’, ‘WE’, ‘TH’, ‘FR’, ‘SA’, ‘SU’.
+45-Escribe una función que devuelva el último día del mes dado para un año dado. A veces es 30, 31 o incluso 28/29 para febrero.
+46-Escribe una función que devuelva la cantidad de segundos transcurridos desde el comienzo del día.
+*/
+
+/*
+
+48-Crea un programa que muestre en el documento HTML la siguiente información:
+Alto y ancho interno y externo de la ventana actual.
+Nombre y versión del navegador. Algunas propiedades del objeto que guarda esta información están obsoletas y no devuelven datos fiables. Investiga cuáles son,
+comprueba qué devuelven en tu navegador y obtén el nombre y la versión de forma que sí funcione.
+Si las cookies están habilitadas.
+La URL actual.
+La profundidad de color y la resolución de la pantalla.
+La información debe actualizarse cada segundo, de forma que al redimensionar la ventana se vea cómo cambian sus medidas.
+*/
+
+function parrafo(texto){
+	const p = document.createElement("p");
+	p.textContent = texto;
+	document.body.appendChild(p);
+	return p;
+}
+
+function elemento(etiqueta, texto =""){
+	const el= el.document.createElement(etiqueta);
+	el.textContent = texto;
+	document.body.appendChild(el);
+	return el;
+
+}
+
+const dos = n => String(n).padStart(2, "0");
+
+/*
+49-Crea un programa que, al cargar la página, pida al usuario una URL y la abra en una ventana nueva que cumpla estas condiciones:
+Mide la mitad del ancho y la mitad del alto de la ventana actual.
+Aparece centrada sobre la ventana actual.
+Si el usuario cancela o escribe una URL no válida, muestra un mensaje en la página.
+Diez segundos después de abrirla, el programa debe cerrar la ventana nueva y mostrar un mensaje en la página. Si el usuario ya la había cerrado, el mensaje debe indicarlo.
+Lo más probable es que el navegador bloquee la ventana. Averigua por qué ocurre, explícalo en un comentario del código y haz que el programa muestre un aviso en la página
+cuando suceda. Para probar el resto del ejercicio, permite las ventanas emergentes para tu página.
+*/
+
+/*
+50-Crea un programa que muestre en el documento HTML la hora actual y la actualice cada segundo. El mensaje debe tener este formato:
+"Son las 09:25:03 horas PM"
+Es decir, la hora en formato de 12 horas (AM/PM), siempre con dos dígitos en horas, minutos y segundos. 
+Ten en cuenta que la medianoche es "12 AM" y el mediodía es "12 PM".
+Al cargar la página, el programa pregunta al usuario cuántos minutos debe funcionar el reloj (un número entero entre 1 y 60; 
+si el valor no es válido, vuelve a pedirlo). Pasado ese tiempo, el reloj se detiene y aparece en la página el mensaje "Reloj detenido."
+ */ 
+
+
+/*
+51-cios Objetos
+Crea un objeto literal  “juego” con estas propiedades: título, plataforma, año de lanzamiento, precio y si está completado o no.
+Muestra por consola una frase con todos sus datos, por ejemplo: “Hollow Knight (PC, 2017) – 14.99 €”.
+Cambia el precio del juego.
+Añade una propiedad nueva, nota, con un valor del 1 al 10.
+Elimina la propiedad año y comprueba por consola que ya no existe.
+Añade al objeto anterior dos métodos:
+descripcion(): devuelve la frase del primer apartado, construida a partir de las propiedades del propio objeto.
+marcarCompletado(): pone el juego como completado.
+*/ 
+
+/*
+52-Escribe una función mostrarFicha(objeto) que reciba cualquier objeto y muestre cada propiedad en una línea con el formato clave:
+ valor. Debe funcionar con objetos que tengan cualquier número de propiedades. ¿Qué ocurre con los métodos?
+*/
+
+/*53-Crea un array con al menos 5 juegos (objetos literales con las mismas propiedades) y escribe funciones para:
+Mostrar los títulos de los juegos que aún no están completados.
+Calcular el valor total de la colección.
+Buscar un juego por su título y devolverlo (o indicar que no existe).
+Obtener el juego más antiguo.
+*/
+
+/*54-Define una clase Videojuego que reciba en el constructor título, plataforma, año y precio. Todo juego nuevo empieza sin completar. Debe tener los métodos:
+descripcion()
+marcarCompletado()
+aplicarDescuento(porcentaje): reduce el precio. Si el porcentaje no está entre 0 y 100, no cambia nada y muestra un aviso.
+*/
+
+/*
+55-Define una clase Coleccion que guarde internamente una lista de videojuegos, con los métodos:
+añadir(juego): no permite títulos repetidos.
+eliminar(titulo)
+pendientes(): devuelve los juegos sin completar.
+valorTotal()
+listar(): muestra la descripción de cada juego.
+*/
+
+/*56-Crea un programa que pida el nombre al usuario la primera vez que visita el documento. Si ya lo ha visitado, muestra el mensaje 
+“Hola nombreUsuario, otra vez por aquí”. Si no lo ha visitado, dale la bienvenida y guarda su nombre en localStorage con la clave “usuario”. 
+Si el usuario cancela o no escribe nada, no se guarda nada y se le volverá a preguntar en la siguiente visita.
+Comprueba con las herramientas de desarrollo del navegador dónde se ha guardado el dato. Bórralo desde ahí y 
+recarga la página para comprobar que vuelve a pedir el nombre.
+*/
+
+/*57-Haz el mismo programa del ejercicio anterior, pero guardando el nombre en una cookie llamada “usuario” en lugar de en localStorage.
+ La fecha de expiración de la cookie es de un año (365 días).*/
+
+ /*58-Amplía el ejercicio 56 para guardar más información del usuario. En localStorage, bajo una única clave “usuario”,
+ guarda un objeto con estos datos: nombre, número de visitas y fecha de la última visita.
+En la primera visita, pide el nombre, da la bienvenida y guarda el objeto con 1 visita y la fecha actual.
+En las siguientes visitas, muestra el mensaje “Hola nombreUsuario, esta es tu visita número X. Tu última visita fue
+ el dd/mm/aaaa a las hh:mm” y actualiza el número de visitas y la fecha.
+Antes de nada, prueba a guardar el objeto directamente y mira en las herramientas de desarrollo qué se ha almacenado.
+¿Por qué ocurre? Investiga cómo guardar el objeto para poder recuperarlo después con todos sus datos.
+Una vez recuperado el objeto, comprobar con typeof qué tipo de dato tiene la fecha. ¿Es el mismo que cuando la guardaste?
 */
