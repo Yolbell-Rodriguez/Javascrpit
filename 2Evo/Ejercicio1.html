@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UD 3 - Ejercicio 1: Carga de la página</title>
+    <script src="Ejercicio1.js"></script>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 2rem;
+            line-height: 1.6;
+        }
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .galeria img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ciclo de vida de la página</h1>
+
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta.</p>
+
+    <p>Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc.</p>
+
+    <h2>Galería</h2>
+    <div class="galeria">
+        <img src="https://picsum.photos/id/10/3000/2000" alt="Imagen 1">
+        <img src="https://picsum.photos/id/20/3000/2000" alt="Imagen 2">
+        <img src="https://picsum.photos/id/30/3000/2000" alt="Imagen 3">
+        <img src="https://picsum.photos/id/40/3000/2000" alt="Imagen 4">
+        <img src="https://picsum.photos/id/50/3000/2000" alt="Imagen 5">
+        <img src="https://picsum.photos/id/60/3000/2000" alt="Imagen 6">
+    </div>
+
+    <p>Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem at dolor. Maecenas mattis. Sed convallis tristique sem. Proin ut ligula vel nunc egestas porttitor. Morbi lectus risus, iaculis vel, suscipit quis, luctus non, massa.</p>
+
+    <p><a href="https://www.cpifppiramide.com/">Enlace para salir de la página</a></p>
+
+</body>
+</html>
